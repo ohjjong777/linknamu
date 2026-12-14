@@ -1,13 +1,15 @@
 import type { LinkItem } from "@/data/profile";
 
 // 클릭하면 /go/{id}를 거쳐 클릭 수가 기록된 뒤 실제 링크로 이동합니다.
+// 메일(mailto:) 링크는 새 탭 없이 열어서 빈 탭이 남지 않게 합니다.
 export default function LinkCard({ link }: { link: LinkItem }) {
+  const isMail = link.url.startsWith("mailto:");
   return (
     <a
       href={`/go/${encodeURIComponent(link.id)}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block w-full rounded-2xl border border-zinc-200 bg-white px-5 py-4 text-center font-medium shadow-sm transition hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:border-zinc-600"
+      target={isMail ? undefined : "_blank"}
+      rel={isMail ? undefined : "noopener noreferrer"}
+      className="block w-full rounded-3xl border border-white/70 bg-white/45 px-6 py-[18px] text-center text-[15px] font-semibold text-stone-800 shadow-[0_6px_24px_-12px_rgb(150_80_40/0.25)] backdrop-blur-xl transition duration-200 ease-out hover:bg-white/65 hover:shadow-[0_10px_28px_-12px_rgb(150_80_40/0.3)] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400 dark:border-white/10 dark:bg-white/5 dark:text-stone-100 dark:hover:bg-white/10"
     >
       {link.title}
     </a>

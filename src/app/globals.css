@@ -1,25 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f6f3;
-  --foreground: #171717;
+  --background: #fff3e6;
+  --foreground: #292524;
+  /* 크림색 → 연한 살구색 그라데이션 위에 은은한 빛 번짐 두 개 */
+  --page-gradient:
+    radial-gradient(60rem 40rem at 10% -10%, rgb(255 255 255 / 0.85), transparent 60%),
+    radial-gradient(50rem 40rem at 110% 110%, rgb(255 190 150 / 0.45), transparent 60%),
+    linear-gradient(165deg, #fffaf2 0%, #fff1e2 45%, #ffe2cc 100%);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-sans:
+    "Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic",
+    system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #1f1915;
+    --foreground: #f5f0eb;
+    --page-gradient:
+      radial-gradient(60rem 40rem at 10% -10%, rgb(255 200 160 / 0.08), transparent 60%),
+      radial-gradient(50rem 40rem at 110% 110%, rgb(255 150 100 / 0.1), transparent 60%),
+      linear-gradient(165deg, #1a1512 0%, #221a16 50%, #2b1f19 100%);
   }
 }
 
+html {
+  /* 스크롤이 끝을 넘어 튕길 때 보이는 색도 배경과 맞춤 */
+  background-color: var(--background);
+}
+
 body {
-  background: var(--background);
+  background: var(--page-gradient);
   color: var(--foreground);
   font-family: var(--font-sans);
+  letter-spacing: -0.01em;
 }
