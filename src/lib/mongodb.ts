@@ -16,6 +16,11 @@ export function getMongoClient(): Promise<MongoClient> | null {
   return globalForMongo.mongoClientPromise;
 }
 
+/** 연결이 끊겼을 때 다음 요청에서 다시 연결하도록 캐시를 비웁니다. */
+export function resetMongoClient(): void {
+  globalForMongo.mongoClientPromise = undefined;
+}
+
 function clicksCollection(client: MongoClient) {
   return client
     .db(process.env.MONGODB_DB ?? "linknamu")
@@ -35,7 +40,7 @@ export async function getClickCounts(linkIds: string[]): Promise<Record<string, 
       .toArray();
     for (const doc of docs) counts[doc.linkId] = doc.count;
   } catch (error) {
-    globalForMongo.mongoClientPromise = undefined;
+    resetMongoClient();
     console.error("[linknamu] 클릭 수 조회 실패:", error);
   }
   return counts;
@@ -54,8 +59,7 @@ export async function recordClick(linkId: string): Promise<void> {
       { upsert: true },
     );
   } catch (error) {
-    // 연결이 끊겼으면 다음 요청에서 다시 연결하도록 캐시를 비웁니다.
-    globalForMongo.mongoClientPromise = undefined;
+    resetMongoClient();
     console.error("[linknamu] 클릭 수 기록 실패:", error);
   }
 }
